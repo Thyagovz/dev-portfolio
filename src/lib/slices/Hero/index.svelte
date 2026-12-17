@@ -13,11 +13,6 @@
     slice.primary.first_name?.split("") ?? [],
   );
   const last_name_letters = $derived(slice.primary.last_name?.split("") ?? []);
-  const tag_line = $derived(
-    /full\s*stack\s*developer/i.test(slice.primary.tag_line ?? "")
-      ? "AI Software Engineer"
-      : slice.primary.tag_line,
-  );
 
   onMount(() => {
     const tl = gsap.timeline();
@@ -101,7 +96,7 @@
         <span
           class="job-title ml-[.2ch] block bg-gradient-to-tr from-yellow-500 via-yellow-200 to-yellow-500 bg-clip-text text-transparent text-2xl font-bold uppercase tracking-[.2em] md:text-4xl opacity-0"
         >
-          {tag_line}
+          {slice.primary.tag_line}
         </span>
       </div>
     </div>
